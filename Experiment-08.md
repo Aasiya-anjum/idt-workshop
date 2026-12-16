@@ -35,6 +35,38 @@ Cherry-pick a range of commits from source-branch to the current branch.
 ## Expected output
 Git har commit apply hone ka message deta hai. Har picked change current branch par new commit banata hai; original commits source-branch par rehte hain.
 
+
+
+
+or try this from 1st 
+
+git checkout -b source-branch
+
+echo "First selected change" > first.txt
+
+git add first.txt
+
+git commit -m "First selected change"
+
+START=$(git rev-parse HEAD)
+
+echo "Second selected change" > second.txt
+
+git add second.txt
+
+git commit -m "Second selected change"
+
+END=$(git rev-parse HEAD)
+
+git log --oneline source-branch
+
+git checkout main
+
+git cherry-pick "$START^..$END"
+
+git log --oneline --graph -n 6
+
+
 ## Observation — paste your terminal output here
 
 ## Windows Command Prompt note
